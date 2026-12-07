@@ -1,8 +1,8 @@
 import Caillou from "./models/Caillou.js";
 import Adoptant from "./models/Adoptant.js";
 
-const API_URL = "https://VOTRE_ID.mockapi.io/api/v1";
-
+const API_URL = "https://6b0ff91ec997849d0c513f10.mockapi.io/api/v1";
+const API_URLoriginal = "https://VOTRE_ID.mockapi.io/api/v1";
 /**
  * Lit des données dans l'API (GET).
  * @param {string} url adresse complète de la ressource
@@ -12,7 +12,7 @@ const API_URL = "https://VOTRE_ID.mockapi.io/api/v1";
 async function getData(url) {
   try {
     const response = await fetch(url);
-    if (response.ok) {
+    if (!response.ok) {
       throw new Error(`Erreur ${response.status}`);
     }
     return await response.json();
@@ -32,7 +32,22 @@ async function getData(url) {
 async function sendData(url, method, data) {
   // TODO C1 : sur le modèle de getData(), envoyer data avec fetch (méthode, en-tête Content-Type, corps en JSON)
   // et retourner la réponse convertie. En cas d'erreur, lancer « Impossible d'enregistrer les données (…). »
-  throw new Error("sendData() n'est pas encore codée.");
+  try {
+    const response = await fetch(url, {
+      method:method,
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+      throw new Error("Erreur " + response.status);
+    }
+    return await response.json();
+  }catch(error) {
+
+  }
+
 }
 
 /**
@@ -66,11 +81,15 @@ export async function chargerDonnees(tri = "nom") {
 
   const adoptants = donneesAdoptants.map((d) => new Adoptant(d));
   const cailloux = [];
-
   for (const donnees of donneesCailloux) {
     const caillou = new Caillou(donnees);
     // TODO C2 : trouver l'adoptant dont l'id correspond à donnees.adoptantId (attention : "3" et 3)
     // et, s'il existe, relier les deux objets avec ajouterCaillou()
+    for (const adoptant of adoptants) {
+      if (adoptant.id === donnees.adoptantId) {
+        adoptant.ajouterCaillou(caillou)
+      }
+    }
     cailloux.push(caillou);
   }
   return { cailloux, adoptants };

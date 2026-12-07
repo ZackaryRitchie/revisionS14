@@ -75,6 +75,10 @@ export default class Caillou {
    */
   set temperament(id) {
     // TODO B1 : lancer une erreur « Tempérament inconnu : … » si l'id n'est pas une clé de Caillou.TEMPERAMENTS
+    if (!Caillou.TEMPERAMENTS.has(id))
+    {
+      throw new Error(`${id} n'est pas dans TEMPERAMENTS`);
+    }
     this.#temperament = Number(id);
   }
 
@@ -84,7 +88,7 @@ export default class Caillou {
    */
   get temperamentNom() {
     // TODO B1 : retourner le nom du tempérament, lu dans Caillou.TEMPERAMENTS
-    return "";
+    return this.#temperament[1];
   }
 
   /**
@@ -155,6 +159,7 @@ export default class Caillou {
   toJSON() {
     // TODO B2 : retourner un objet avec id, nom, temperament, poids, dateAdoption, certificat et adoptantId
     // (adoptantId : l'id de l'adoptant converti en nombre, ou null si le caillou est au refuge)
+
     return {};
   }
 }

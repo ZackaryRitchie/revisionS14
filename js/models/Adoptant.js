@@ -1,5 +1,5 @@
 /**
- * Une personne qui adopte des cailloux. Son étagère supporte un poids maximal.
+ * * Une personne qui adopte des cailloux. Son étagère supporte un poids maximal.
  */
 export default class Adoptant {
   /**
@@ -7,7 +7,7 @@ export default class Adoptant {
    * Les deux groupes capturés servent à reformater le code (« h2x  1y4 » → « H2X 1Y4 »).
    * @type {RegExp}
    */
-  static REGEX_CODE_POSTAL = /.*/; // TODO B3 : remplacer par la regex du code postal canadien
+  static REGEX_CODE_POSTAL = /[a-zA-Z][0-9][a-zA-Z] [0-9][a-zA-Z][0-9]*/; // TODO B3 : remplacer par la regex du code postal canadien
 
   #id;
   #nom;
@@ -68,6 +68,10 @@ export default class Adoptant {
   set codePostal(valeur) {
     // TODO B3 : lancer une erreur « Code postal invalide : … » si la valeur ne respecte pas la regex,
     // sinon garder le code en majuscules au format « A1A 1A1 » (utiliser les groupes capturés)
+    if (!Adoptant.REGEX_CODE_POSTAL.test(valeur))
+    {
+      throw new Error('Invalid codePostal');
+    }
     this.#codePostal = String(valeur);
   }
 
@@ -105,6 +109,7 @@ export default class Adoptant {
    */
   get poidsUtilise() {
     // TODO B4 : additionner le poids des cailloux adoptés avec reduce
+
     return 0;
   }
 
